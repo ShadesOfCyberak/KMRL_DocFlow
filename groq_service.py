@@ -1,12 +1,10 @@
 import os
 from groq import Groq
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-
 def generate_summary(text: str) -> dict:
     """Generate English and Malayalam summaries using Groq API"""
     try:
-        client = Groq(api_key=GROQ_API_KEY)
+        client = Groq(api_key=os.getenv("GROQ_API_KEY"))
         
         prompt = f"""Summarize the following document for operational understanding. 
 Provide:
